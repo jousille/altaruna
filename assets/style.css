@@ -447,3 +447,13 @@ a{color:inherit;text-decoration:none}
 .footer__top > div{min-width:0}.footer__top li{overflow-wrap:anywhere}.footer__documents button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;opacity:.75}.footer__documents button:hover,.footer__documents button:focus-visible{opacity:1}.footer__documents button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 @media(max-width:1000px){.footer__top{grid-template-columns:1fr 1fr;gap:32px}.footer__top > div:first-child{grid-column:auto}}
 @media(max-width:600px){.footer__top{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.footer__top > div:first-child,.footer__documents{grid-column:1/-1}}
+
+/* Editorial product cards */
+.product-card .card__media{aspect-ratio:1/1}
+.product-card .card__body{padding:20px 22px 22px}
+.product-card .card__meta{color:var(--accent);font-size:11px;letter-spacing:.1em}
+.product-card .card__desc{font-size:14px;min-height:1.5em}
+.product-card .card__foot{margin-top:16px;padding-top:14px;flex-wrap:wrap}
+.product-card__more{font-size:13px;white-space:nowrap}
+.product-card .price{font-size:23px}
+@media(max-width:600px){.product-card .card__body{padding:16px}.product-card .card__title{font-size:21px}}

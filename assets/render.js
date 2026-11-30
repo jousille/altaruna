@@ -49,7 +49,7 @@
         <a href="${u("index.html")}" class="logo logo--brand" aria-label="ALTA RUNA">ALTA RUNA</a>
         <nav class="nav" id="nav">
           ${link(u("index.html"), "Главная", "home")}
-          ${link(u("shop.html"), "Купить", "shop")}
+          ${link(u("shop.html"), "Каталог", "shop")}
           ${link(u("guide.html"), "Гайд по рунам", "guide")}
           ${link(u("articles.html"), "Статьи", "articles")}
           ${link(u("index.html#about"), "О бренде", "about")}
@@ -75,7 +75,7 @@
           <div>
             <h4>Разделы</h4>
             <ul>
-              <li><a href="${u("shop.html")}">Купить</a></li>
+              <li><a href="${u("shop.html")}">Каталог</a></li>
               <li><a href="${u("shop.html#jewelry")}">Украшения</a></li>
               <li><a href="${u("shop.html#tarot")}">Карты таро</a></li>
               <li><a href="${u("guide.html")}">Гайд по рунам</a></li>
@@ -100,19 +100,22 @@
 
     function productCard(p) {
       const page = productUrl(p.id);
+      const runeName = RUNE_NAMES[FUTHARK.indexOf(p.rune)];
+      const meanings = {"ᛁ":"Ясность и спокойствие","ᚠ":"Изобилие и ресурсы","ᛉ":"Защита и опора","ᚹ":"Радость и гармония","ᚨ":"Слово и ясность мысли"};
+      const shortTitle = p.category === "jewelry" ? p.title.replace(/ (с|на) .+$/, "") : p.title;
       return `
-      <article class="card reveal">
+      <article class="card product-card reveal">
         <a href="${page}" class="card__media">
           ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
           ${media(p, p.rune, "image")}
         </a>
         <div class="card__body">
-          <div class="card__meta">${esc(PRODUCT_CATS[p.category] || "")}${p.stone ? " · " + esc(p.stone) : ""}</div>
-          <h3 class="card__title"><a href="${page}">${esc(p.title)}</a></h3>
-          <p class="card__desc">${esc(p.description)}</p>
+          <div class="card__meta">${esc(runeName || PRODUCT_CATS[p.category] || "")}${p.stone ? " · " + esc(p.stone) : ""}</div>
+          <h3 class="card__title"><a href="${page}">${esc(shortTitle)}</a></h3>
+          <p class="card__desc">${esc(meanings[p.rune] || "")}</p>
           <div class="card__foot">
             <span class="price">${fmtPrice(p.price)} <small>₽</small></span>
-            <a href="${esc(buyUrl(p))}" target="_blank" rel="noopener" class="btn btn--accent btn--sm">Купить</a>
+            <a href="${page}" class="link-arrow product-card__more">Подробнее →</a>
           </div>
         </div>
       </article>`;
