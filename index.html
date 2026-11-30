@@ -11,27 +11,51 @@
 <meta name="theme-color" content="#2B1D3C">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232B1D3C'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='%23C9AEE0'>ᚱ</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.hero--photo{position:relative;isolation:isolate;overflow:hidden;background:#e8dce5;color:#2a1f35;padding:0}
+.hero--photo .hero__in{position:relative;display:flex;align-items:center;min-height:clamp(600px,78vh,850px);padding:70px 0;gap:0}
+.hero--photo .hero__in>div:first-child{position:relative;z-index:2;width:min(580px,52%);padding:25px 0}
+.hero-jewel{position:absolute;inset:0;margin:0;z-index:-2;overflow:hidden}
+.hero-jewel img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 53%;border-radius:0}
+.hero--photo:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(249,242,246,.97) 0%,rgba(249,242,246,.88) 26%,rgba(249,242,246,.44) 49%,transparent 75%);pointer-events:none}
+.hero--photo h1{color:#2a1f35;font-size:clamp(44px,5.5vw,86px);line-height:1.12;margin:24px 0}
+.hero--photo h1 em{color:#795d88}
+.hero--photo p{color:#514458;max-width:380px}
+.hero--photo .eyebrow{color:#795d88;letter-spacing:.2em}
+.hero--photo .hero__cta{margin-top:30px}
+.hero--photo .btn--accent{background:#392647;color:#fff;border-color:#392647}
+.hero--photo .btn--ghost{color:#392647;border-color:#a58da9}
+.hero-editorial-mark{display:flex;align-items:center;gap:15px;color:#795d88;margin-top:42px;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.hero-editorial-mark:before{content:"";width:48px;height:1px;background:#a58da9}
+.hero-editorial-mark .rune{font-size:25px}
+@media(max-width:760px){.hero--photo .hero__in{min-height:740px;align-items:flex-end;padding:32px 0}.hero--photo .hero__in>div:first-child{width:100%;padding:0}.hero--photo h1{font-size:clamp(40px,10vw,64px)}.hero-jewel img{object-position:center top}.hero--photo:after{background:linear-gradient(0deg,#f9f2f6 0%,rgba(249,242,246,.94) 29%,rgba(249,242,246,.65) 49%,transparent 76%)}.hero-editorial-mark{margin-top:22px}}
+.rune-discovery{position:relative;overflow:hidden;background:radial-gradient(ellipse at 24% 48%,#503765 0%,#2b1d3c 65%);color:var(--bone);padding:clamp(42px,6vw,84px) 0}
+.rune-discovery__in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,90px)}
+.rune-discovery .ring{width:min(440px,94%)}
+.rune-discovery h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.8vw,68px);line-height:1.12;margin:0 0 24px}
+.rune-discovery h2 em{color:var(--accent-2)}
+.rune-discovery p{max-width:420px;color:var(--bone);opacity:.85;line-height:1.7}
+.rune-discovery .hero__cta{margin-top:28px}
+@media(max-width:760px){.rune-discovery__in{grid-template-columns:1fr;gap:24px}.rune-discovery .ring{width:min(330px,90%)}}
+</style>
 </head>
 <body data-page="home">
-<header id="site-header" data-dark></header>
+<header id="site-header"></header>
 
-<section class="hero">
+<section class="hero hero--photo">
+  <figure class="hero-jewel"><img src="images/hero-brand.jpg" alt="Украшение ALTA RUNA и фирменная упаковка"></figure>
   <div class="wrap hero__in">
     <div>
       <span class="eyebrow">Руническая мастерская</span>
-      <h1>Украшения<br>с руной <em>и смыслом</em></h1>
-      <p>Камни, которые держат тепло рук, и знаки, которым больше тысячи лет. Каждое украшение собирается вручную – под ваше намерение.</p>
+      <h1>Украшения<br>со <em>смыслом</em></h1>
+      <p>Натуральные камни, древние символы и ручная работа. Украшения, которые становятся напоминанием о важном.</p>
       <div class="hero__cta">
         <a href="shop.html" class="btn btn--accent">Выбрать украшение</a>
         <a href="articles.html" class="btn btn--ghost">Читать о рунах</a>
       </div>
+      
     </div>
-    <div class="ring" aria-hidden="true">
-      <div class="ring__track" id="ring-track"></div>
-      <div class="ring__circle"></div>
-      <div class="ring__circle ring__circle--2"></div>
-      <div class="ring__stone"><span class="rune">ᚨ</span></div>
-    </div>
+    
   </div>
 </section>
 
@@ -70,7 +94,24 @@
   </div>
 </section>
 
-<section class="section on-dark-section" id="about">
+<section class="rune-discovery on-dark-section" id="rune-discovery">
+  <div class="wrap rune-discovery__in">
+    <div class="ring" aria-hidden="true">
+      <div class="ring__track" id="ring-track"></div>
+      <div class="ring__circle"></div>
+      <div class="ring__circle ring__circle--2"></div>
+      <div class="ring__stone"><span class="rune">ᚨ</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">Старший Футарк</span>
+      <h2>Найди свой <em>символ</em></h2>
+      <p>24 руны – 24 символа со своей историей и значением. Познакомьтесь с ними и выберите тот, который созвучен вам сейчас.</p>
+      <div class="hero__cta"><a href="guide.html" class="btn btn--accent">Познакомиться с рунами</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
   <div class="wrap">
     <div class="about-grid reveal">
       <div>
