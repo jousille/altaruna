@@ -230,7 +230,19 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(([loc, mod, pr]) => `  <url><loc>${loc}</loc><lastmod>${mod}</lastmod><priority>${pr}</priority></url>`).join("\n")}
 </urlset>
 `);
-write("robots.txt", `User-agent: *
+write("robots.txt", `User-agent: Googlebot
+Disallow: /
+
+User-agent: Googlebot-Image
+Disallow: /
+
+User-agent: Googlebot-News
+Disallow: /
+
+User-agent: Googlebot-Video
+Disallow: /
+
+User-agent: *
 Allow: /
 Disallow: /article.html
 Disallow: /product.html
