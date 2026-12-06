@@ -26,6 +26,21 @@ jobs:
           node-version: 20
       - name: Сборка страниц, sitemap и robots.txt
         run: node scripts/build.mjs
+      - name: Prepare Timeweb archive
+        run: |
+          set -euo pipefail
+          for file in index.html shop.html guide.html privacy.html consent.html terms.html robots.txt sitemap.xml guides/alta-runa-guide-free.pdf assets/style.css; do
+            test -s "_site/$file"
+          done
+          test -d _site/products
+          test -d _site/articles
+          (cd _site && zip -q -r "$RUNNER_TEMP/alta-runa-timeweb.zip" . -x CNAME)
+          unzip -t "$RUNNER_TEMP/alta-runa-timeweb.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alta-runa-timeweb
+          path: ${{ runner.temp }}/alta-runa-timeweb.zip
+          if-no-files-found: error
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
